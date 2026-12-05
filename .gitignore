@@ -1,0 +1,31 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Dataset files
+data/raw/
+data/processed/
+
+# Model artifacts
+models/*.pkl
