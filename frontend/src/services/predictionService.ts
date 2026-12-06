@@ -1,9 +1,13 @@
 
 import axios from 'axios'
+import API_ORIGIN from './apiConfig'
 
-const API_BASE_URL = 'http://127.0.0.1:8000'
+const API_BASE_URL = API_ORIGIN
 
-// Individual customer prediction
+// --------------------------------------------------
+// INDIVIDUAL CUSTOMER PREDICTION
+// --------------------------------------------------
+
 export interface CustomerPrediction {
   prediction_id: number
   customer_id: number
@@ -20,7 +24,10 @@ export interface CustomerPrediction {
   predicted_at: string
 }
 
-// Paginated prediction response
+// --------------------------------------------------
+// PAGINATED PREDICTION RESPONSE
+// --------------------------------------------------
+
 export interface PredictionResponse {
   dataset_id: number
   total_predictions: number
@@ -30,7 +37,10 @@ export interface PredictionResponse {
   predictions: CustomerPrediction[]
 }
 
-// Prediction filters
+// --------------------------------------------------
+// PREDICTION FILTERS
+// --------------------------------------------------
+
 export interface PredictionFilters {
   dataset_id?: number
   page?: number
@@ -39,13 +49,19 @@ export interface PredictionFilters {
   search?: string
 }
 
-// Risk distribution
+// --------------------------------------------------
+// RISK DISTRIBUTION
+// --------------------------------------------------
+
 export interface RiskGroup {
   count: number
   average_probability: number
 }
 
-// Dashboard summary response
+// --------------------------------------------------
+// DASHBOARD SUMMARY RESPONSE
+// --------------------------------------------------
+
 export interface PredictionSummary {
   dataset_id: number
   total_customers_scored: number
@@ -66,7 +82,10 @@ export interface PredictionSummary {
   status: string
 }
 
-// Retrieve individual customer predictions
+// --------------------------------------------------
+// GET INDIVIDUAL CUSTOMER PREDICTIONS
+// --------------------------------------------------
+
 export const getPredictions = async (
   filters: PredictionFilters = {},
 ): Promise<PredictionResponse> => {
@@ -80,7 +99,10 @@ export const getPredictions = async (
   return response.data
 }
 
-// Retrieve live prediction dashboard summary
+// --------------------------------------------------
+// GET PREDICTION DASHBOARD SUMMARY
+// --------------------------------------------------
+
 export const getPredictionSummary = async (
   datasetId: number = 1,
 ): Promise<PredictionSummary> => {

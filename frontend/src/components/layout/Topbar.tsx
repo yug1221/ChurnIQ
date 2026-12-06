@@ -34,6 +34,7 @@ import {
 
 import { useDataset } from "../../context/DatasetContext";
 import { useAuth } from "../../context/AuthContext";
+import API_ORIGIN from "../../services/apiConfig";
 
 import {
   getDriftAlerts,
@@ -156,7 +157,7 @@ function Topbar({ activePage, onMenuClick, onNavigate }: TopbarProps) {
     setBackendMessage("Checking backend connection...");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/health");
+      const response = await fetch(`${API_ORIGIN}/api/health`);
 
       if (!response.ok) {
         throw new Error("Backend health check failed.");
@@ -626,7 +627,7 @@ function Topbar({ activePage, onMenuClick, onNavigate }: TopbarProps) {
                           <InfoRow label="Application" value="ChurnIQ" />
                           <InfoRow label="Frontend" value="React + Vite" />
                           <InfoRow label="Backend" value="FastAPI" />
-                          <InfoRow label="API address" value="127.0.0.1:8000" />
+                          <InfoRow label="API address" value={API_ORIGIN.replace(/^https?:\/\//, "")} />
                           <InfoRow label="Active dataset" value={`Dataset #${activeDatasetId}`} />
                         </div>
                         <button onClick={checkBackendHealth} disabled={healthChecking} className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.07] disabled:opacity-50">

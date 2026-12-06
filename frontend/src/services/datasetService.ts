@@ -1,6 +1,12 @@
-import axios from 'axios'
 
-const API_BASE_URL = 'http://127.0.0.1:8000'
+import axios from 'axios'
+import API_ORIGIN from './apiConfig'
+
+const API_BASE_URL = API_ORIGIN
+
+// --------------------------------------------------
+// DATASET TYPES
+// --------------------------------------------------
 
 export interface DatasetProfile {
   total_rows: number
@@ -53,7 +59,10 @@ export interface DatasetPreviewResponse {
   records: DatasetPreviewRecord[]
 }
 
-// Upload and profile a CSV
+// --------------------------------------------------
+// UPLOAD AND PROFILE A CSV
+// --------------------------------------------------
+
 export const uploadDataset = async (
   file: File,
   industry = 'telecom',
@@ -70,7 +79,10 @@ export const uploadDataset = async (
   return response.data
 }
 
-// Get uploaded dataset history
+// --------------------------------------------------
+// GET UPLOADED DATASET HISTORY
+// --------------------------------------------------
+
 export const getDatasets = async (
   page = 1,
   pageSize = 10,
@@ -88,7 +100,10 @@ export const getDatasets = async (
   return response.data
 }
 
-// Get preview of selected dataset
+// --------------------------------------------------
+// GET PREVIEW OF SELECTED DATASET
+// --------------------------------------------------
+
 export const getDatasetPreview = async (
   datasetId: number,
   rows = 20,

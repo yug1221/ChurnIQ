@@ -1,7 +1,8 @@
 
 import axios from 'axios'
+import API_ORIGIN from './apiConfig'
 
-const API_BASE_URL = 'http://127.0.0.1:8000'
+const API_BASE_URL = API_ORIGIN
 
 const api = axios.create({
   baseURL: API_BASE_URL,

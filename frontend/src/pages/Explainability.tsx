@@ -32,6 +32,7 @@ import {
   type GlobalExplanation,
   type CustomerExplanation,
 } from '../services/explainabilityService'
+import API_ORIGIN from '../services/apiConfig'
 
 interface CustomerOption {
   customer_id: number
@@ -40,7 +41,7 @@ interface CustomerOption {
   churn_probability: number
 }
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api'
+const API_BASE_URL = `${API_ORIGIN}/api`
 const PAGE_SIZE = 20
 
 function Explainability() {

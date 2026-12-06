@@ -1,5 +1,11 @@
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api/model-observatory'
+import API_ORIGIN from './apiConfig'
+
+const API_BASE_URL = `${API_ORIGIN}/api/model-observatory`
+
+// --------------------------------------------------
+// DRIFT FEATURE
+// --------------------------------------------------
 
 export interface DriftFeature {
   feature: string
@@ -9,6 +15,10 @@ export interface DriftFeature {
   reference_records: number
   incoming_records: number
 }
+
+// --------------------------------------------------
+// DRIFT ANALYSIS
+// --------------------------------------------------
 
 export interface DriftAnalysis {
   dataset_id: number
@@ -38,9 +48,13 @@ export interface DriftAnalysis {
   method: string
 }
 
+// --------------------------------------------------
+// ANALYZE MODEL DRIFT
+// --------------------------------------------------
+
 export async function analyzeDrift(
   datasetId: number,
-  file: File
+  file: File,
 ): Promise<DriftAnalysis> {
   const formData = new FormData()
 
@@ -51,14 +65,14 @@ export async function analyzeDrift(
     {
       method: 'POST',
       body: formData,
-    }
+    },
   )
 
   if (!response.ok) {
     const error = await response.json().catch(() => null)
 
     throw new Error(
-      error?.detail || 'Failed to analyze model drift.'
+      error?.detail || 'Failed to analyze model drift.',
     )
   }
 

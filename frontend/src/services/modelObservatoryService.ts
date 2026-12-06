@@ -1,5 +1,11 @@
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api/model-observatory'
+import API_ORIGIN from './apiConfig'
+
+const API_BASE_URL = `${API_ORIGIN}/api/model-observatory`
+
+// --------------------------------------------------
+// MODEL METRICS
+// --------------------------------------------------
 
 export interface ModelMetrics {
   accuracy: number
@@ -10,6 +16,10 @@ export interface ModelMetrics {
   confusion_matrix: number[][]
 }
 
+// --------------------------------------------------
+// MODEL VERSION
+// --------------------------------------------------
+
 export interface ModelVersion {
   id: number
   version_name: string
@@ -19,6 +29,10 @@ export interface ModelVersion {
   created_at: string
 }
 
+// --------------------------------------------------
+// TRAINING INFORMATION
+// --------------------------------------------------
+
 export interface TrainingInformation {
   dataset: string
   total_records: number
@@ -26,6 +40,10 @@ export interface TrainingInformation {
   testing_records: number
   trained_at: string
 }
+
+// --------------------------------------------------
+// MODEL OBSERVATORY DATA
+// --------------------------------------------------
 
 export interface ModelObservatoryData {
   selected_model: string
@@ -36,6 +54,10 @@ export interface ModelObservatoryData {
   total_model_versions: number
   status: string
 }
+
+// --------------------------------------------------
+// DRIFT ALERTS
+// --------------------------------------------------
 
 export interface DriftAlert {
   id: number
@@ -61,6 +83,10 @@ export interface DriftAlertsResponse {
   alerts: DriftAlert[]
 }
 
+// --------------------------------------------------
+// GET MODEL OBSERVATORY OVERVIEW
+// --------------------------------------------------
+
 export const getModelObservatory =
   async (): Promise<ModelObservatoryData> => {
     const response = await fetch(`${API_BASE_URL}/overview`)
@@ -69,17 +95,21 @@ export const getModelObservatory =
       const error = await response.json().catch(() => null)
 
       throw new Error(
-        error?.detail || 'Failed to fetch Model Observatory data.'
+        error?.detail || 'Failed to fetch Model Observatory data.',
       )
     }
 
     return response.json()
   }
 
+// --------------------------------------------------
+// GET DRIFT ALERTS
+// --------------------------------------------------
+
 export const getDriftAlerts = async (
   datasetId: number,
   page = 1,
-  pageSize = 20
+  pageSize = 20,
 ): Promise<DriftAlertsResponse> => {
   const params = new URLSearchParams({
     dataset_id: String(datasetId),
@@ -88,22 +118,26 @@ export const getDriftAlerts = async (
   })
 
   const response = await fetch(
-    `${API_BASE_URL}/drift/alerts?${params.toString()}`
+    `${API_BASE_URL}/drift/alerts?${params.toString()}`,
   )
 
   if (!response.ok) {
     const error = await response.json().catch(() => null)
 
     throw new Error(
-      error?.detail || 'Failed to fetch drift alerts.'
+      error?.detail || 'Failed to fetch drift alerts.',
     )
   }
 
   return response.json()
 }
 
+// --------------------------------------------------
+// ACKNOWLEDGE DRIFT ALERT
+// --------------------------------------------------
+
 export const acknowledgeDriftAlert = async (
-  alertId: number
+  alertId: number,
 ): Promise<unknown> => {
   const response = await fetch(
     `${API_BASE_URL}/drift/alerts/${alertId}/acknowledge`,
@@ -112,22 +146,26 @@ export const acknowledgeDriftAlert = async (
       headers: {
         Accept: 'application/json',
       },
-    }
+    },
   )
 
   if (!response.ok) {
     const error = await response.json().catch(() => null)
 
     throw new Error(
-      error?.detail || 'Failed to acknowledge drift alert.'
+      error?.detail || 'Failed to acknowledge drift alert.',
     )
   }
 
   return response.json()
 }
 
+// --------------------------------------------------
+// RESOLVE DRIFT ALERT
+// --------------------------------------------------
+
 export const resolveDriftAlert = async (
-  alertId: number
+  alertId: number,
 ): Promise<unknown> => {
   const response = await fetch(
     `${API_BASE_URL}/drift/alerts/${alertId}/resolve`,
@@ -136,14 +174,14 @@ export const resolveDriftAlert = async (
       headers: {
         Accept: 'application/json',
       },
-    }
+    },
   )
 
   if (!response.ok) {
     const error = await response.json().catch(() => null)
 
     throw new Error(
-      error?.detail || 'Failed to resolve drift alert.'
+      error?.detail || 'Failed to resolve drift alert.',
     )
   }
 

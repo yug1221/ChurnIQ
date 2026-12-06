@@ -1,9 +1,12 @@
 
 import axios from 'axios'
+import API_ORIGIN from './apiConfig'
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api/retention'
+const API_BASE_URL = `${API_ORIGIN}/api/retention`
 
-// Types
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
 
 export interface RetentionSummary {
   dataset_id: number
@@ -74,26 +77,30 @@ interface UpdateStatusResponse {
   message: string
 }
 
-// Get retention summary
+// --------------------------------------------------
+// GET RETENTION SUMMARY
+// --------------------------------------------------
 
 export const getRetentionSummary = async (
-  datasetId: number
+  datasetId: number,
 ): Promise<RetentionSummary> => {
   const response = await axios.get(
     `${API_BASE_URL}/summary`,
-    { params: { dataset_id: datasetId } }
+    { params: { dataset_id: datasetId } },
   )
 
   return response.data
 }
 
-// Get customer recommendations
+// --------------------------------------------------
+// GET CUSTOMER RECOMMENDATIONS
+// --------------------------------------------------
 
 export const getRetentionRecommendations = async (
   datasetId: number,
   riskLevel: string = 'High',
   page: number = 1,
-  pageSize: number = 20
+  pageSize: number = 20,
 ): Promise<RecommendationResponse> => {
   const response = await axios.get(
     `${API_BASE_URL}/recommendations`,
@@ -104,32 +111,36 @@ export const getRetentionRecommendations = async (
         page,
         page_size: pageSize,
       },
-    }
+    },
   )
 
   return response.data
 }
 
-// Create retention action
+// --------------------------------------------------
+// CREATE RETENTION ACTION
+// --------------------------------------------------
 
 export const createRetentionAction = async (
-  payload: CreateActionPayload
+  payload: CreateActionPayload,
 ): Promise<RetentionAction> => {
   const response = await axios.post(
     `${API_BASE_URL}/actions`,
-    payload
+    payload,
   )
 
   return response.data
 }
 
-// Get saved retention actions
+// --------------------------------------------------
+// GET SAVED RETENTION ACTIONS
+// --------------------------------------------------
 
 export const getRetentionActions = async (
   datasetId: number,
   status?: string,
   page: number = 1,
-  pageSize: number = 20
+  pageSize: number = 20,
 ): Promise<ActionsResponse> => {
   const response = await axios.get(
     `${API_BASE_URL}/actions`,
@@ -140,25 +151,31 @@ export const getRetentionActions = async (
         page,
         page_size: pageSize,
       },
-    }
+    },
   )
 
   return response.data
 }
 
-// Update retention action status
+// --------------------------------------------------
+// UPDATE RETENTION ACTION STATUS
+// --------------------------------------------------
 
 export const updateRetentionActionStatus = async (
   actionId: number,
-  status: string
+  status: string,
 ): Promise<UpdateStatusResponse> => {
   const response = await axios.patch(
     `${API_BASE_URL}/actions/${actionId}/status`,
-    { status }
+    { status },
   )
 
   return response.data
 }
+
+// --------------------------------------------------
+// REVENUE RISK ANALYSIS
+// --------------------------------------------------
 
 export interface RevenueRiskBreakdown {
   customer_count: number
@@ -179,12 +196,16 @@ export interface RevenueAnalysis {
   status: string
 }
 
+// --------------------------------------------------
+// GET REVENUE ANALYSIS
+// --------------------------------------------------
+
 export const getRevenueAnalysis = async (
-  datasetId: number
+  datasetId: number,
 ): Promise<RevenueAnalysis> => {
   const response = await axios.get(
     `${API_BASE_URL}/revenue-analysis`,
-    { params: { dataset_id: datasetId } }
+    { params: { dataset_id: datasetId } },
   )
 
   return response.data

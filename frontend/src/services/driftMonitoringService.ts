@@ -1,5 +1,7 @@
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api/model-observatory'
+import API_ORIGIN from './apiConfig'
+
+const API_BASE_URL = `${API_ORIGIN}/api/model-observatory`
 
 // --------------------------------------------------
 // TYPES
@@ -89,7 +91,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
 
     throw new Error(
       errorData?.detail ||
-      `API request failed with status ${response.status}`
+      `API request failed with status ${response.status}`,
     )
   }
 
@@ -103,10 +105,16 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export async function getDriftHistory(
   datasetId: number,
   page = 1,
-  pageSize = 10
+  pageSize = 10,
 ): Promise<DriftHistoryResponse> {
+  const params = new URLSearchParams({
+    dataset_id: String(datasetId),
+    page: String(page),
+    page_size: String(pageSize),
+  })
+
   const response = await fetch(
-    `${API_BASE_URL}/drift/history?dataset_id=${datasetId}&page=${page}&page_size=${pageSize}`
+    `${API_BASE_URL}/drift/history?${params.toString()}`,
   )
 
   return handleResponse<DriftHistoryResponse>(response)
@@ -125,26 +133,26 @@ interface DriftAlertOptions {
 
 export async function getDriftAlerts(
   datasetId: number,
-  options: DriftAlertOptions = {}
+  options: DriftAlertOptions = {},
 ): Promise<DriftAlertsResponse> {
   const {
     status,
     severity,
     page = 1,
-    pageSize = 20
+    pageSize = 20,
   } = options
 
   const params = new URLSearchParams({
     dataset_id: String(datasetId),
     page: String(page),
-    page_size: String(pageSize)
+    page_size: String(pageSize),
   })
 
   if (status) params.append('status', status)
   if (severity) params.append('severity', severity)
 
   const response = await fetch(
-    `${API_BASE_URL}/drift/alerts?${params.toString()}`
+    `${API_BASE_URL}/drift/alerts?${params.toString()}`,
   )
 
   return handleResponse<DriftAlertsResponse>(response)
@@ -155,11 +163,11 @@ export async function getDriftAlerts(
 // --------------------------------------------------
 
 export async function acknowledgeDriftAlert(
-  alertId: number
+  alertId: number,
 ): Promise<AlertActionResponse> {
   const response = await fetch(
     `${API_BASE_URL}/drift/alerts/${alertId}/acknowledge`,
-    { method: 'PATCH' }
+    { method: 'PATCH' },
   )
 
   return handleResponse<AlertActionResponse>(response)
@@ -170,11 +178,11 @@ export async function acknowledgeDriftAlert(
 // --------------------------------------------------
 
 export async function resolveDriftAlert(
-  alertId: number
+  alertId: number,
 ): Promise<AlertActionResponse> {
   const response = await fetch(
     `${API_BASE_URL}/drift/alerts/${alertId}/resolve`,
-    { method: 'PATCH' }
+    { method: 'PATCH' },
   )
 
   return handleResponse<AlertActionResponse>(response)

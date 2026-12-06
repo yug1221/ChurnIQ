@@ -19,6 +19,7 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { useDataset } from "../context/DatasetContext";
+import API_ORIGIN from "../services/apiConfig";
 
 type BackendStatus = "checking" | "online" | "offline" | "unchecked";
 
@@ -114,7 +115,7 @@ function Settings() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/auth/me",
+        `${API_ORIGIN}/api/auth/me`,
         {
           method: "PATCH",
           headers: {
@@ -164,7 +165,7 @@ function Settings() {
     setBackendStatus("checking");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/health");
+      const response = await fetch(`${API_ORIGIN}/api/health`);
 
       if (!response.ok) {
         throw new Error("Backend connection failed");
@@ -505,8 +506,8 @@ function Settings() {
                 Backend API
               </p>
 
-              <p className="mt-1 text-xs text-slate-500">
-                http://127.0.0.1:8000
+              <p className="mt-1 break-all text-xs text-slate-500">
+                {API_ORIGIN}
               </p>
             </div>
 
